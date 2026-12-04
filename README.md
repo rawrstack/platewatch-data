@@ -30,6 +30,9 @@ Phones download this file; they never contact JPJ.
 Field notes:
 - `status`: `active`, `exhausted` (series ended) or `unknown` (no hint is given for that row).
 - `current` / `bidding`: `{"prefix": "BSV"}`, or `{"prefix": "WD", "suffix": "F"}` for suffix series (WD 1 F to WD 9999 F).
+- `note` / `note_ms`: a short note in English and in Bahasa Melayu, both optional. The app shows the one in its
+  language and falls back to `note`. When you add or change a note, write both. The job never changes them.
+- `latest`: `{"plate": "BSV6035", "at": "<time asked, MYT>"}`, written by the job. Optional.
 
 ## Source and licence
 Current series since 4 December 2026: JPJ (Jabatan Pengangkutan Jalan Malaysia), MyJPJ service.

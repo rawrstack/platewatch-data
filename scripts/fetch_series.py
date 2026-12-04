@@ -1,7 +1,8 @@
 """Update series.json from JPJ's latest-registration-number service.
 
 For each JPJ area code, asks for the latest issued plate (e.g. "BSV6030"), turns it into a series (prefix "BSV";
-"JK1914J" -> prefix "JK" + suffix "J") and updates the matching row's "current" series. Only this job talks to
+"JK1914J" -> prefix "JK" + suffix "J") and updates the matching row's "current" series. The full plate is kept
+too, as the row's "latest" {"plate", "at"}, but only when it belongs to the row's current series. Only this job talks to
 JPJ: phones keep downloading the public series.json and nothing else (AGENTS.md rule 1). The table stays a hint
 (rule 6), so a doubtful answer is held back for a human instead of being published.
 
@@ -130,7 +131,36 @@ def plan_updates(rows: list[dict], answers: dict[str, str], accept: frozenset[st
     return changes, held, failed
 
 
-def apply_changes(data: dict, changes: list[dict], today: str) -> dict:
+def latest_plates(rows: list[dict], answers: dict[str, str], changes: list[dict]) -> dict[str, str]:
+    """Row code -> newest full plate (e.g. 'BSV6035'), only where that plate's series is the row's current series
+    once [changes] are applied. A held or out-of-step answer gives no number, so the app never shows a plate
+    that contradicts the series beside it. Several areas feeding one row (Sibu + Mukah -> QE): highest number."""
+    current = {r["code"]: r.get("current") for r in rows}
+    current.update({c["code"]: c["new"] for c in changes})
+    best: dict[str, str] = {}
+    for regn in answers.values():
+        m = PLATE.match(regn.strip().upper().replace(" ", "")) if regn else None
+        if not m:
+            continue
+        row = row_for(m.group(1), rows)
+        if row is None or row["status"] == "exhausted":
+            continue
+        series = {"prefix": m.group(1), **({"suffix": m.group(3)} if m.group(3) else {})}
+        cur = current.get(row["code"])
+        if not cur or key(series) != key(cur):
+            continue
+        plate = m.group(0)
+        old = best.get(row["code"])
+        if old is None or int(PLATE.match(old).group(2)) < int(m.group(2)):
+            best[row["code"]] = plate
+    return best
+
+
+def apply_changes(data: dict, changes: list[dict], today: str,
+                  latest: dict[str, str] | None = None, now: str | None = None) -> dict:
+    """Applies series [changes]; stores each [latest] plate with the time it was read ([now], ISO, MYT).
+    Bumps "updated" when anything changed, so phones download the new file (they compare dates only)."""
+    latest = latest or {}
     by_code = {r["code"]: r for r in data["rows"]}
     for c in changes:
         row = by_code[c["code"]]
@@ -140,9 +170,15 @@ def apply_changes(data: dict, changes: list[dict], today: str) -> dict:
         # The newest series known: a bidding series older than the issued one is stale.
         if "bidding" in row and key(row["bidding"]) < key(c["new"]):
             row["bidding"] = dict(c["new"])
-    if changes:
+    moved = False
+    for code, plate in latest.items():
+        row = by_code[code]
+        if (row.get("latest") or {}).get("plate") != plate:
+            row["latest"] = {"plate": plate, "at": now}
+            moved = True
+    if changes or moved:
         data["updated"] = today
-        data["source"] = (f"Current series: JPJ MyJPJ latest registration number service, fetched {today}. "
+        data["source"] = (f"Current series and latest numbers: JPJ MyJPJ latest registration number service, fetched {today}. "
                           "Bidding series and notes: Wikipedia 'Vehicle registration plates of Malaysia' "
                           "(CC BY-SA 4.0). JPJ's service is unofficial and may change.")
     return data
@@ -214,14 +250,19 @@ def main() -> int:
         print(f"  CHANGE {c['code']:3} {fmt(c['old'])} -> {fmt(c['new'])}   (from JPJ area {c['area']})")
     for h in held:
         print(f"  HELD   {h}")
+    latest = latest_plates(data["rows"], answers, changes)
+    print(f"{len(latest)} latest number(s): {' '.join(sorted(latest.values())) or '-'}")
     if len(failed) > MAX_FAILURES:
         print(f"More than {MAX_FAILURES} areas failed: JPJ may be down or changed. Nothing written.", file=sys.stderr)
         return 1
-    if args.write and changes:
-        today = dt.datetime.now(MYT).date().isoformat()
-        args.file.write_text(dump(apply_changes(data, changes, today)))
-        print(f"Wrote {args.file} (updated {today})")
-    elif changes:
+    if args.write:
+        now = dt.datetime.now(MYT).replace(second=0, microsecond=0)
+        before = dump(data)
+        after = dump(apply_changes(data, changes, now.date().isoformat(), latest, now.isoformat()))
+        if after != before:
+            args.file.write_text(after)
+            print(f"Wrote {args.file} (updated {now.date().isoformat()})")
+    elif changes or latest:
         print("Dry run: nothing written (use --write).")
     return 2 if held else 0
 

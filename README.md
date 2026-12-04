@@ -7,9 +7,11 @@ personal data**, only series prefixes.
 The app ships with a copy of `series.json` and downloads this file when the user taps Refresh.
 
 ## Where the data comes from
-- **`current` series:** updated every day by a GitHub Actions job (`.github/workflows/update-series.yml`) that runs
+- **`current` series and `latest` plate:** updated every 4 hours (02:30, 06:30, 10:30, 14:30, 18:30, 22:30
+  Malaysia time) by a GitHub Actions job (`.github/workflows/update-series.yml`) that runs
   `scripts/fetch_series.py`. It asks JPJ's MyJPJ "latest registration number" service once per area (35 requests,
-  one per second) and keeps only the series prefix, e.g. `BSV6035` becomes `BSV`. The service is the one the
+  one per second). From the answer `BSV6035` it keeps the series `BSV` as `current`, and the full plate as
+  `latest` `{"plate": "BSV6035", "at": "<time asked>"}` when it belongs to that series. The service is the one the
   MyJPJ app uses; it has no published contract and can change at any time.
 - **Safety:** an empty answer keeps the old value. A series older than the table, or more than 3 series ahead,
   is **held** (the job fails and nothing is published for that row) until a person checks it.

@@ -1,10 +1,12 @@
-# Daily: ask JPJ for the latest plate per area and update series.json when a series has moved on.
+# Every 4 hours: ask JPJ for the latest plate per area and update series.json when a series has moved on.
 # 35 small requests, one per second. Doubtful answers are held (job fails, owner gets an email) and never published.
 name: Update series from JPJ
 
 on:
   schedule:
-    - cron: "30 22 * * *"   # 06:30 Malaysia time
+    # GitHub cron is UTC. 02:30, 06:30 ... 22:30 UTC = 10:30, 14:30, 18:30, 22:30, 02:30, 06:30 Malaysia time.
+    # Minute 30 avoids the top-of-the-hour rush, when GitHub starts scheduled jobs late.
+    - cron: "30 2-22/4 * * *"
   workflow_dispatch:         # "Run workflow" button for a manual run
 
 permissions:

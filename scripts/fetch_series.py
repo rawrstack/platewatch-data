@@ -7,7 +7,7 @@ JPJ: phones keep downloading the public series.json and nothing else (AGENTS.md 
 (rule 6), so a doubtful answer is held back for a human instead of being published.
 
 The endpoint is the undocumented one the MyJPJ app uses: see docs/JPJ_SERIES_API.md. 35 requests, one per
-second, once a day at most.
+second, every 4 hours at most (owner's decision, 4 Dec 2026).
 
 Usage (stdlib only):
   python3 -I tools/series/fetch_series.py                      # dry run on the bundled copy: show changes

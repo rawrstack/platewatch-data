@@ -1,0 +1,55 @@
+# Daily: ask JPJ for the latest plate per area and update series.json when a series has moved on.
+# 35 small requests, one per second. Doubtful answers are held (job fails, owner gets an email) and never published.
+name: Update series from JPJ
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 06:30 Malaysia time
+  workflow_dispatch:         # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-series
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch from JPJ
+        id: fetch
+        run: |
+          set +e
+          python3 -I scripts/fetch_series.py --file series.json --write
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 1 = too many areas failed (JPJ down, changed or blocking this runner): nothing was written.
+          [ "$code" -eq 1 ] && exit 1
+          exit 0
+
+      - name: Commit if a series changed
+        run: |
+          if git diff --quiet series.json; then
+            echo "No series changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add series.json
+          git commit -m "Update series from JPJ ($(date -u +%Y-%m-%d))"
+          git push
+
+      - name: Report held answers
+        if: steps.fetch.outputs.code == '2'
+        run: |
+          echo "::warning::Some JPJ answers were held for review (see the Fetch step). Check them, then run locally with --accept CODE."
+          exit 1

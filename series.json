@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updated": "2026-12-05",
-  "source": "Current series and latest numbers: JPJ MyJPJ latest registration number service, fetched 2026-12-05. Bidding series and notes: Wikipedia 'Vehicle registration plates of Malaysia' (CC BY-SA 4.0). JPJ's service is unofficial and may change.",
+  "updated": "2026-12-06",
+  "source": "Current series and latest numbers: JPJ MyJPJ latest registration number service, fetched 2026-12-06. Bidding series and notes: Wikipedia 'Vehicle registration plates of Malaysia' (CC BY-SA 4.0). JPJ's service is unofficial and may change.",
   "verifyAt": "https://www.jpj.gov.my",
   "rows": [
     {"code": "A", "name": "Perak", "region": "Peninsular", "status": "active", "current": {"prefix": "APN"}, "bidding": {"prefix": "APP"}, "latest": {"plate": "APN5450", "at": "2026-12-05T23:50:00+08:00"}},
@@ -16,7 +16,7 @@
     {"code": "P", "name": "Pulau Pinang", "region": "Peninsular", "status": "active", "current": {"prefix": "PSH"}, "bidding": {"prefix": "PSJ"}, "latest": {"plate": "PSH9804", "at": "2026-12-05T23:50:00+08:00"}},
     {"code": "R", "name": "Perlis", "region": "Peninsular", "status": "active", "current": {"prefix": "RBF"}, "bidding": {"prefix": "RBG"}, "latest": {"plate": "RBF8926", "at": "2026-12-05T23:50:00+08:00"}},
     {"code": "T", "name": "Terengganu", "region": "Peninsular", "status": "active", "current": {"prefix": "TDJ"}, "bidding": {"prefix": "TDJ"}, "latest": {"plate": "TDJ8047", "at": "2026-12-05T23:50:00+08:00"}},
-    {"code": "V", "name": "Kuala Lumpur", "region": "Federal territory", "status": "active", "current": {"prefix": "VSC"}, "bidding": {"prefix": "VSG"}, "latest": {"plate": "VSC4494", "at": "2026-12-05T23:50:00+08:00"}},
+    {"code": "V", "name": "Kuala Lumpur", "region": "Federal territory", "status": "active", "current": {"prefix": "VSC"}, "bidding": {"prefix": "VSG"}, "latest": {"plate": "VSC4495", "at": "2026-12-06T08:20:00+08:00"}},
     {"code": "W", "name": "Kuala Lumpur (W)", "region": "Federal territory", "status": "exhausted", "current": {"prefix": "WD", "suffix": "F"}, "note": "Ended 2016, replaced by V.", "note_ms": "Tamat 2016, diganti dengan V."},
     {"code": "F", "name": "Putrajaya", "region": "Federal territory", "status": "active", "current": {"prefix": "FH"}, "bidding": {"prefix": "FH"}, "note": "A new F series is issued every year; FH from 3 March 2026.", "note_ms": "Siri F baharu dikeluarkan setiap tahun; FH mulai 3 Mac 2026."},
     {"code": "L", "name": "Labuan", "region": "Federal territory", "status": "active", "current": {"prefix": "LH"}, "bidding": {"prefix": "LH"}, "latest": {"plate": "LH7463", "at": "2026-12-05T03:17:00+08:00"}},

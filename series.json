@@ -5,7 +5,7 @@
   "verifyAt": "https://www.jpj.gov.my",
   "rows": [
     {"code": "A", "name": "Perak", "region": "Peninsular", "status": "active", "current": {"prefix": "APN"}, "bidding": {"prefix": "APP"}, "latest": {"plate": "APN8140", "at": "2026-12-19T00:26:00+08:00"}},
-    {"code": "B", "name": "Selangor", "region": "Peninsular", "status": "active", "current": {"prefix": "BSW"}, "bidding": {"prefix": "BSY"}, "latest": {"plate": "BSW235", "at": "2026-12-19T00:26:00+08:00"}},
+    {"code": "B", "name": "Selangor", "region": "Peninsular", "status": "active", "current": {"prefix": "BSW"}, "bidding": {"prefix": "BSY"}, "latest": {"plate": "BSW236", "at": "2026-12-19T06:15:00+08:00"}},
     {"code": "C", "name": "Pahang", "region": "Peninsular", "status": "active", "current": {"prefix": "CFJ"}, "bidding": {"prefix": "CFK"}, "latest": {"plate": "CFJ7047", "at": "2026-12-19T00:26:00+08:00"}},
     {"code": "D", "name": "Kelantan", "region": "Peninsular", "status": "active", "current": {"prefix": "DFT"}, "bidding": {"prefix": "DFT"}, "latest": {"plate": "DFT7496", "at": "2026-12-19T00:26:00+08:00"}},
     {"code": "J", "name": "Johor", "region": "Peninsular", "status": "active", "note": "The 7-character J series ended in June 2026. New format: J #### J, then JA #### J, JB #### J, and so on.", "note_ms": "Siri J 7 aksara tamat pada Jun 2026. Format baharu: J #### J, kemudian JA #### J, JB #### J, dan seterusnya.", "current": {"prefix": "JK", "suffix": "J"}, "latest": {"plate": "JK7683J", "at": "2026-12-19T00:26:00+08:00"}},
@@ -16,7 +16,7 @@
     {"code": "P", "name": "Pulau Pinang", "region": "Peninsular", "status": "active", "current": {"prefix": "PSJ"}, "bidding": {"prefix": "PSJ"}, "latest": {"plate": "PSJ3720", "at": "2026-12-19T00:26:00+08:00"}},
     {"code": "R", "name": "Perlis", "region": "Peninsular", "status": "active", "current": {"prefix": "RBG"}, "bidding": {"prefix": "RBG"}, "latest": {"plate": "RBG1004", "at": "2026-12-19T00:26:00+08:00"}},
     {"code": "T", "name": "Terengganu", "region": "Peninsular", "status": "active", "current": {"prefix": "TDJ"}, "bidding": {"prefix": "TDJ"}, "latest": {"plate": "TDJ9520", "at": "2026-12-19T00:26:00+08:00"}},
-    {"code": "V", "name": "Kuala Lumpur", "region": "Federal territory", "status": "active", "current": {"prefix": "VSD"}, "bidding": {"prefix": "VSG"}, "latest": {"plate": "VSD8645", "at": "2026-12-19T00:26:00+08:00"}},
+    {"code": "V", "name": "Kuala Lumpur", "region": "Federal territory", "status": "active", "current": {"prefix": "VSD"}, "bidding": {"prefix": "VSG"}, "latest": {"plate": "VSD8646", "at": "2026-12-19T06:15:00+08:00"}},
     {"code": "W", "name": "Kuala Lumpur (W)", "region": "Federal territory", "status": "exhausted", "current": {"prefix": "WD", "suffix": "F"}, "note": "Ended 2016, replaced by V.", "note_ms": "Tamat 2016, diganti dengan V."},
     {"code": "F", "name": "Putrajaya", "region": "Federal territory", "status": "active", "current": {"prefix": "FH"}, "bidding": {"prefix": "FH"}, "note": "A new F series is issued every year; FH from 3 March 2026.", "note_ms": "Siri F baharu dikeluarkan setiap tahun; FH mulai 3 Mac 2026."},
     {"code": "L", "name": "Labuan", "region": "Federal territory", "status": "active", "current": {"prefix": "LH"}, "bidding": {"prefix": "LH"}, "latest": {"plate": "LH7530", "at": "2026-12-18T16:32:00+08:00"}},

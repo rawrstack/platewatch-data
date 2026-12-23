@@ -66,9 +66,10 @@ def key(s: dict) -> tuple:
 
 
 def steps(old: dict, new: dict, code: str) -> int | None:
-    """How many series apart two series of one row are, or None when it cannot be counted safely."""
-    def ordinal(s):
-        letters = s["prefix"][len(code):] + (s.get("suffix") or "")
+    """How many series apart two series of one row are, or None when it cannot be counted safely.
+    Only the part that moved is counted: rows like SK ####H advance the suffix (H -> J), while Johor's
+    J ####J format advances the prefix (JK -> JL) and keeps the suffix. Both parts moving is held."""
+    def ordinal(letters):
         if any(c not in LETTERS for c in letters):
             return None
         shorter = sum(len(LETTERS) ** k for k in range(len(letters)))  # all shorter series come first
@@ -76,10 +77,17 @@ def steps(old: dict, new: dict, code: str) -> int | None:
         for c in letters:
             value = value * len(LETTERS) + LETTERS.index(c)
         return shorter + value
-    a, b = ordinal(old), ordinal(new)
-    if a is None or b is None or bool(old.get("suffix")) != bool(new.get("suffix")):
-        return None
-    return b - a
+    old_suffix, new_suffix = old.get("suffix") or "", new.get("suffix") or ""
+    if bool(old_suffix) != bool(new_suffix):
+        return None  # family change (QS ####Y -> QSA ####): a human decides
+    old_tail, new_tail = old["prefix"][len(code):], new["prefix"][len(code):]
+    if old_suffix == new_suffix:
+        a, b = ordinal(old_tail), ordinal(new_tail)
+    elif old_tail == new_tail:
+        a, b = ordinal(old_suffix), ordinal(new_suffix)
+    else:
+        return None  # prefix and suffix both moved: no known format does that
+    return None if a is None or b is None else b - a
 
 
 def plan_updates(rows: list[dict], answers: dict[str, str], accept: frozenset[str] = frozenset()
@@ -178,9 +186,6 @@ def apply_changes(data: dict, changes: list[dict], today: str,
             moved = True
     if changes or moved:
         data["updated"] = today
-        data["source"] = (f"Current series and latest numbers: JPJ MyJPJ latest registration number service, fetched {today}. "
-                          "Bidding series and notes: Wikipedia 'Vehicle registration plates of Malaysia' "
-                          "(CC BY-SA 4.0). JPJ's service is unofficial and may change.")
     return data
 
 

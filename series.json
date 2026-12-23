@@ -1,8 +1,6 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "source": "Current series and latest numbers: JPJ MyJPJ latest registration number service, fetched 2026-12-23. Bidding series and notes: Wikipedia 'Vehicle registration plates of Malaysia' (CC BY-SA 4.0). JPJ's service is unofficial and may change.",
-  "verifyAt": "https://www.jpj.gov.my",
   "rows": [
     {"code": "A", "name": "Perak", "region": "Peninsular", "status": "active", "current": {"prefix": "APN"}, "bidding": {"prefix": "APP"}, "latest": {"plate": "APN9097", "at": "2026-12-23T10:40:00+08:00"}},
     {"code": "B", "name": "Selangor", "region": "Peninsular", "status": "active", "current": {"prefix": "BSW"}, "bidding": {"prefix": "BSY"}, "latest": {"plate": "BSW1596", "at": "2026-12-23T10:40:00+08:00"}},

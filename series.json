@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "rows": [
     {"code": "A", "name": "Perak", "region": "Peninsular", "status": "active", "current": {"prefix": "APP"}, "bidding": {"prefix": "APP"}, "latest": {"plate": "APP1041", "at": "2026-12-25T22:07:00+08:00"}},
     {"code": "B", "name": "Selangor", "region": "Peninsular", "status": "active", "current": {"prefix": "BSW"}, "bidding": {"prefix": "BSY"}, "latest": {"plate": "BSW2709", "at": "2026-12-25T22:07:00+08:00"}},
@@ -23,7 +23,7 @@
     {"code": "SD", "name": "Lahad Datu (SD)", "region": "Sabah", "status": "exhausted", "current": {"prefix": "SD", "suffix": "Y"}, "note": "Ended 21 June 2026, replaced by SP.", "note_ms": "Tamat 21 Jun 2026, diganti dengan SP."},
     {"code": "SJ", "name": "Kota Kinabalu", "region": "Sabah", "status": "active", "current": {"prefix": "SJV"}, "bidding": {"prefix": "SJV"}, "latest": {"plate": "SJV8605", "at": "2026-12-25T22:07:00+08:00"}},
     {"code": "SK", "name": "Kudat", "region": "Sabah", "status": "active", "current": {"prefix": "SK", "suffix": "H"}, "bidding": {"prefix": "SK", "suffix": "H"}, "latest": {"plate": "SK8917H", "at": "2026-12-25T22:07:00+08:00"}},
-    {"code": "SM", "name": "Sandakan", "region": "Sabah", "status": "active", "current": {"prefix": "SMY"}, "bidding": {"prefix": "SMY"}, "latest": {"plate": "SMY2939", "at": "2026-12-25T22:07:00+08:00"}},
+    {"code": "SM", "name": "Sandakan", "region": "Sabah", "status": "active", "current": {"prefix": "SMY"}, "bidding": {"prefix": "SMY"}, "latest": {"plate": "SMY2940", "at": "2026-12-26T03:58:00+08:00"}},
     {"code": "SP", "name": "Lahad Datu", "region": "Sabah", "status": "active", "current": {"prefix": "SPB"}, "bidding": {"prefix": "SPB"}, "note": "Source table and text disagree on this row.", "note_ms": "Jadual dan teks sumber tidak sepadan bagi baris ini.", "latest": {"plate": "SPB2573", "at": "2026-12-25T22:07:00+08:00"}},
     {"code": "SS", "name": "Sandakan (SS)", "region": "Sabah", "status": "exhausted", "current": {"prefix": "SSA", "suffix": "A"}, "note": "Ended 2018.", "note_ms": "Tamat 2018."},
     {"code": "ST", "name": "Tawau (ST)", "region": "Sabah", "status": "exhausted", "current": {"prefix": "STA", "suffix": "A"}, "note": "Ended 2018.", "note_ms": "Tamat 2018."},
